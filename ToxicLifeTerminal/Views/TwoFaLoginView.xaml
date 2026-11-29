@@ -1,0 +1,58 @@
+﻿<UserControl x:Class="ToxicLifeTerminal.Views.TwoFaLoginView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             ContextMenuService.IsEnabled="False">
+    <Border Background="#1E1E1E" Width="400" Padding="28" CornerRadius="6"
+            HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel IsEnabled="{Binding IsNotBusy}">
+            <TextBlock Text="Двухфакторная проверка" Foreground="White" FontSize="20"
+                       FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10" />
+
+            <TextBlock Text="Введите одноразовый код из приложения аутентификации:"
+                       Foreground="#AAAAAA" TextWrapping="Wrap" TextAlignment="Center"
+                       Margin="0,0,0,16" />
+
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="#FF8A8A"
+                       TextWrapping="Wrap" Margin="0,0,0,10">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Visible" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ErrorMessage}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ErrorMessage}" Value="">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <TextBox x:Name="TotpBox"
+                     MaxLength="6"
+                     FontSize="18"
+                     HorizontalContentAlignment="Center"
+                     IsInactiveSelectionHighlightEnabled="False"
+                     IsUndoEnabled="False"
+                     SpellCheck.IsEnabled="False"
+                     InputMethod.IsInputMethodEnabled="False"
+                     AllowDrop="False"
+                     ContextMenu="{x:Null}"
+                     Style="{StaticResource DarkTextBoxStyle}" />
+
+            <Button Content="Подтвердить"
+                    IsDefault="True"
+                    Click="OnVerifyButtonClick"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Margin="0,20,0,0" />
+
+            <Button Content="Вернуться ко входу"
+                    Command="{Binding BackToLoginCommand}"
+                    Style="{StaticResource LinkButtonStyle}" />
+        </StackPanel>
+    </Border>
+</UserControl>
